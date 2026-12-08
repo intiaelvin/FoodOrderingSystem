@@ -1,4 +1,5 @@
-\# Food Ordering App
+ 
+# Food Ordering App
 
 
 
@@ -6,17 +7,16 @@ A Java console application for ordering meals and drinks.
 
 
 
-\## Features
+## Features
+- Menu with meals and drinks
 
-\- Menu with meals and drinks
+- Discounts via the Discountable interface
 
-\- Discounts via the Discountable interface
-
-\- Order total calculation
-
+- Order total calculation
 
 
-\## How to Run
+
+## How to Run
 
 javac \*.java
 
@@ -24,11 +24,11 @@ java OrderingApp
 
 
 
-\## Author
+## Author
 
 Intia,Elvin
 
 Taytayan,Bryce
 
-
+# FoodOrderingSystem
 
