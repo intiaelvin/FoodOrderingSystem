@@ -63,7 +63,7 @@ public class OrderingApp {
     }
 
     static void placeOrder() {
-        // start a fresh order: set every quantity to 0
+        
         for (int i = 0; i < orderQty.length; i++) {
             orderQty[i] = 0;
         }
@@ -119,13 +119,13 @@ public class OrderingApp {
             if (orderQty[i] > 0) {
                 empty = false;
 
-                // Polymorphism: each item computes its own price
+                
                 double lineTotal = menu[i].computePrice(orderQty[i]);
                 subtotal += lineTotal;
                 System.out.printf("%-15s x %-3d PHP %9.2f%n",
                         menu[i].getName(), orderQty[i], lineTotal);
 
-                // Interface: only PWD customers get a discount
+                
                 if (isPwd && menu[i] instanceof Discountable) {
                     Discountable d = (Discountable) menu[i];
                     discount += d.applyDiscount(lineTotal);
