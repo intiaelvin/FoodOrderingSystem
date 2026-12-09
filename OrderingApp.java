@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class OrderingApp {
 
     static MenuItem[] menu = new MenuItem[6];
-    static int[] orderQty = new int[6];          // quantity ordered per menu item
+    static int[] orderQty = new int[6];          
     static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
@@ -32,12 +32,12 @@ public class OrderingApp {
 
     
     static void loadMenu() {
-        menu[0] = new Meal("M01", "Chicken Adobo", 75, 20, true, "Iced Tea", 15);
-        menu[1] = new Meal("M02", "Pork Sinigang", 85, 15, true, "Cola", 20);
-        menu[2] = new Meal("M03", "Fried Chicken", 90, 10, false, "Iced Tea", 15);
+        menu[0] = new Meal("M01", "Chicken Adobo", 75, 20, true, "Iced Tea", 5);
+        menu[1] = new Meal("M02", "Pork Sinigang", 85, 15, true, "Cola", 5);
+        menu[2] = new Meal("M03", "Fried Chicken", 90, 10, false, "Iced Tea", 5);
         menu[3] = new Dessert("S01", "Leche Flan", 35, 30, 5);
         menu[4] = new Dessert("S02", "Halo-Halo", 50, 20, 5);
-        menu[5] = new Dessert("S03", "Turon", 25, 25, 8);
+        menu[5] = new Dessert("S03", "Turon", 25, 25, 5);
     }
 
     static void showMainMenu() {
@@ -67,7 +67,7 @@ public class OrderingApp {
 
     
     static void placeOrder() {
-        // start a fresh order: set every quantity to 0
+       
         for (int i = 0; i < orderQty.length; i++) {
             orderQty[i] = 0;
         }
@@ -117,7 +117,7 @@ public class OrderingApp {
     static void printReceipt(boolean isPwd) {
         double subtotal = 0;
         double discount = 0;
-        int waitMinutes = 0;     
+        int waitMinutes = 0;      
         boolean empty = true;
 
         System.out.println("\n========== RECEIPT ==========");
@@ -133,6 +133,12 @@ public class OrderingApp {
 
                 
                 if (isPwd && menu[i] instanceof Discountable) {
+                    Discountable d = (Discountable) menu[i];
+                    discount += d.applyDiscount(lineTotal);
+                }
+
+                // Interface: add the
+                 if (isPwd && menu[i] instanceof Discountable) {
                     Discountable d = (Discountable) menu[i];
                     discount += d.applyDiscount(lineTotal);
                 }
@@ -156,7 +162,7 @@ public class OrderingApp {
         System.out.printf("%-21s PHP %9.2f%n", isPwd ? "PWD Discount (20%)" : "Discount", discount);
         System.out.printf("%-21s PHP %9.2f%n", "TOTAL", total);
         System.out.println("=============================");
-        System.out.println("Estimated waiting time: " + waitMinutes + " minutes");
+        System.out.println("Estimated waiting time: " + formatTime(waitMinutes));
 
         updateStock();
         System.out.println("Thank you! Stock has been updated.");
@@ -169,6 +175,22 @@ public class OrderingApp {
                 menu[i].reduceStock(orderQty[i]);
             }
         }
+    }
+
+    
+    static String formatTime(int totalMinutes) {
+        int hours = totalMinutes / 60;
+        int minutes = totalMinutes % 60;
+
+        if (hours == 0) {
+            return minutes + " minutes";
+        }
+
+        String hourText = hours + (hours == 1 ? " hour" : " hours");
+        if (minutes == 0) {
+            return hourText;
+        }
+        return hourText + " and " + minutes + " minutes";
     }
 
     
