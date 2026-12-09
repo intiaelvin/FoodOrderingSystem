@@ -15,7 +15,7 @@ public class Dessert extends MenuItem implements Discountable {
                 getCode(), getName(), getPrice(), getStock());
     }
 
-    // PWD discount: 20%
+    
     @Override
     public double applyDiscount(double amount) {
         return amount * 0.20;
