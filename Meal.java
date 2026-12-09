@@ -1,7 +1,7 @@
 public class Meal extends MenuItem implements Discountable {
 
     private boolean withRice;
-    private String drink; // drink nga apil sa meal
+    private String drink; 
 
     public Meal(String code, String name, double price, int stock,
                 boolean withRice, String drink) {
@@ -22,7 +22,7 @@ public class Meal extends MenuItem implements Discountable {
                 getCode(), getName(), getPrice(), getStock(), rice, drink);
     }
 
-    // PWD discount: 20%
+    
     @Override
     public double applyDiscount(double amount) {
         return amount * 0.20;
