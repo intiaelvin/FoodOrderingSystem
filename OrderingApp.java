@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class OrderingApp {
 
     static MenuItem[] menu = new MenuItem[6];
-    static int[] orderQty = new int[6];          
+    static int[] orderQty = new int[6];
     static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
@@ -18,11 +18,11 @@ public class OrderingApp {
                 case 1:
                     viewMenu();
                     break;
-                case 2:                           // NEW
+                case 2:
                     placeOrder();
                     break;
                 case 0:
-                    System.out.println("Thank you! Goodbye.");
+                    System.out.println("Thank you for Ordering!");
                     break;
                 default:
                     System.out.println("Invalid choice. Please try again.");
@@ -31,18 +31,18 @@ public class OrderingApp {
     }
 
     static void loadMenu() {
-        menu[0] = new Meal("M01", "Chicken Adobo", 75, 20, true);
-        menu[1] = new Meal("M02", "Pork Sinigang", 85, 15, true);
-        menu[2] = new Meal("M03", "Fried Chicken", 90, 10, false);
-        menu[3] = new Drink("D01", "Iced Tea", 25, 30, "Regular");
-        menu[4] = new Drink("D02", "Cola", 30, 20, "Regular");
-        menu[5] = new Drink("D03", "Milk Tea", 45, 25, "Large");
+        menu[0] = new Meal("M01", "Chicken Adobo", 75, 20, true, "Iced Tea");
+        menu[1] = new Meal("M02", "Pork Sinigang", 85, 15, true, "Cola");
+        menu[2] = new Meal("M03", "Fried Chicken", 90, 10, false, "Iced Tea");
+        menu[3] = new Dessert("S01", "Leche Flan", 35, 30);
+        menu[4] = new Dessert("S02", "Halo-Halo", 50, 20);
+        menu[5] = new Dessert("S03", "Turon", 25, 25);
     }
 
     static void showMainMenu() {
         System.out.println("\n===== CANTEEN ORDERING =====");
         System.out.println("[1] View menu");
-        System.out.println("[2] Place order");     // NEW
+        System.out.println("[2] Place order");
         System.out.println("[0] Exit");
     }
 
@@ -53,7 +53,6 @@ public class OrderingApp {
         }
     }
 
-    // NEW: finds the position of an item code, or -1 if not found
     static int findItem(String code) {
         for (int i = 0; i < menu.length; i++) {
             if (menu[i].getCode().equalsIgnoreCase(code)) {
@@ -63,7 +62,6 @@ public class OrderingApp {
         return -1;
     }
 
-  
     static void placeOrder() {
         // start a fresh order: set every quantity to 0
         for (int i = 0; i < orderQty.length; i++) {
@@ -103,11 +101,15 @@ public class OrderingApp {
             System.out.println("Added " + qty + " x " + item.getName());
         }
 
-                printReceipt();
+        // Only PWDs get a discount
+        System.out.print("\nAre you a PWD? (yes/no): ");
+        String answer = scanner.nextLine().trim();
+        boolean isPwd = answer.equalsIgnoreCase("yes");
+
+        printReceipt(isPwd);
     }
 
-    
-        static void printReceipt() {
+    static void printReceipt(boolean isPwd) {
         double subtotal = 0;
         double discount = 0;
         boolean empty = true;
@@ -123,8 +125,8 @@ public class OrderingApp {
                 System.out.printf("%-15s x %-3d PHP %9.2f%n",
                         menu[i].getName(), orderQty[i], lineTotal);
 
-                // Interface: only Discountable items get a discount
-                if (menu[i] instanceof Discountable) {
+                // Interface: only PWD customers get a discount
+                if (isPwd && menu[i] instanceof Discountable) {
                     Discountable d = (Discountable) menu[i];
                     discount += d.applyDiscount(lineTotal);
                 }
@@ -139,7 +141,7 @@ public class OrderingApp {
         double total = subtotal - discount;
         System.out.println("-----------------------------");
         System.out.printf("%-21s PHP %9.2f%n", "Subtotal", subtotal);
-        System.out.printf("%-21s PHP %9.2f%n", "Discount", discount);
+        System.out.printf("%-21s PHP %9.2f%n", isPwd ? "PWD Discount (20%)" : "Discount", discount);
         System.out.printf("%-21s PHP %9.2f%n", "TOTAL", total);
         System.out.println("=============================");
 
@@ -147,7 +149,7 @@ public class OrderingApp {
         System.out.println("Thank you! Stock has been updated.");
     }
 
-        static void updateStock() {
+    static void updateStock() {
         for (int i = 0; i < menu.length; i++) {
             if (orderQty[i] > 0) {
                 menu[i].reduceStock(orderQty[i]);
