@@ -165,7 +165,7 @@ public class OrderingApp {
         System.out.println("Estimated waiting time: " + formatTime(waitMinutes));
 
         updateStock();
-        System.out.println("Thank you! Stock has been updated.");
+       System.out.println("Thank you! Please wait for your order.");
     }
 
     
