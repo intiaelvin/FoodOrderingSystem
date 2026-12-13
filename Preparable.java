@@ -1,4 +1,4 @@
-public class Preparable {
+public interface Preparable {
     int getPrepMinutes();
     
 }
