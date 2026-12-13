@@ -144,10 +144,10 @@ public class OrderingApp {
                 }
 
                 
-                if (menu[i] instanceof Preparable) {
-                    Preparable p = (Preparable) menu[i];
-                    waitMinutes += p.getPrepMinutes() * orderQty[i];
-                }
+              
+if (p.getPrepMinutes() > waitMinutes) {
+    waitMinutes = p.getPrepMinutes();
+}
             }
         }
 
